@@ -9,18 +9,14 @@ const app = express();
 
 const allowedOrigins = (process.env.CLIENT_ORIGIN || '')
   .split(',')
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
-app.use(
-  cors(
-    allowedOrigins.length > 0
-      ? {
-          origin: allowedOrigins,
-        }
-      : undefined
-  )
-);
+const corsOptions =
+  allowedOrigins.length > 0 ? { origin: allowedOrigins } : undefined;
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(express.json());
 
 function healthHandler(_req, res) {
