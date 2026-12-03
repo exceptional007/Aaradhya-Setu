@@ -16,9 +16,9 @@
 
 ### Frontend (`/client`)
 - **`src/api.js`**: Thin `fetch` wrapper around `VITE_API_URL` that throws readable errors from `{ error }` JSON responses.
-- **`src/components/Layout.jsx`**: Sticky header with Headless UI `Disclosure` hamburger menu for mobile, Peachy Sunrise background, and `ToastProvider` (`src/context/ToastContext.jsx`).
-- **`src/pages/BookingsPage.jsx`**: Search, status filter, sort controls, desktop table / mobile stacked cards, shimmer loading skeletons, and `NewBookingModal` (Headless UI `Dialog`).
-- **`src/pages/BookingDetailPage.jsx`**: Displays booking info, `WorkflowStepper` (diya/lotus 4-stage timeline), conditional `videoUrl` input at `Puja Completed`, `useRef` + `disabled` double-click guard on **Move to next stage**, and `WhatsAppBubble` notification history.
+- **`src/components/Layout.jsx`**: Deep espresso (`#241710`) left sidebar on desktop with Headless UI `Disclosure` hamburger drawer on mobile, warm sandalwood cream (`#FAF4EB`) canvas, and `ToastProvider` (`src/context/ToastContext.jsx`).
+- **`src/pages/BookingsPage.jsx`**: Pill-shaped search bar, status filter, sort controls, desktop table / mobile stacked cards, shimmer loading skeletons, pill status chips with dot indicators, and `NewBookingModal` (Headless UI `Dialog`).
+- **`src/pages/BookingDetailPage.jsx`**: Soft lotus-pink header card, booking info tiles, `WorkflowStepper` (4-stage timeline), conditional `videoUrl` input at `Puja Completed`, `useRef` + `disabled` double-click guard on **Move to next stage**, and `WhatsAppBubble` notification history with green mock preview.
 - **`src/pages/NotificationsPage.jsx`**: Global notification log with `bookingId` filter.
 
 ---

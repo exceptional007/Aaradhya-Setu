@@ -79,7 +79,7 @@ VITE_API_URL=http://localhost:5000
 
 | Method | Endpoint | Query / Body | Description |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/health` | — | Health check (`{ status: "ok" }`) |
+| `GET` | `/health`, `/api/health` | — | Health check for UptimeRobot & Render (`{ status: "ok", db: "connected", uptime, timestamp }`) |
 | `GET` | `/api/bookings` | `?search=&status=&sort=` | List bookings with search, status filter, and sort (`date_asc`, `date_desc`, `amount_asc`, `amount_desc`, `-createdAt`) |
 | `POST` | `/api/bookings` | `{ devoteeName, phone, pujaName, pujaDate, amount }` | Create a booking at `Booking Confirmed` and insert its initial notification (`201`) |
 | `GET` | `/api/bookings/:id` | `:id` (`_id` or `bookingId`) | Get booking details and its notifications sorted newest first |
