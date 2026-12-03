@@ -1,24 +1,33 @@
 const STATUS_STYLES = {
-  'Booking Confirmed':
-    'bg-[#FFF3E6] text-[#A63F1A] border-[#F6C8A0]',
-  'Puja Started':
-    'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]',
-  'Puja Completed':
-    'bg-[#F3E8FF] text-[#6B21A8] border-[#D8B4FE]',
-  'Video Available':
-    'bg-[var(--color-sage-soft)] text-[var(--color-sage)] border-[#B6DDBB]',
+  'Booking Confirmed': {
+    pill: 'bg-[#EDE9FE] text-[#5B21B6]',
+    dot: 'bg-[#7C3AED]',
+  },
+  'Puja Started': {
+    pill: 'bg-[#FEF3C7] text-[#92400E]',
+    dot: 'bg-[#E88B28]',
+  },
+  'Puja Completed': {
+    pill: 'bg-[#FADCE4] text-[#831843]',
+    dot: 'bg-[#DB2777]',
+  },
+  'Video Available': {
+    pill: 'bg-[#D9ECCB] text-[#356028]',
+    dot: 'bg-[#4D7C0F]',
+  },
 };
 
 export default function StatusBadge({ status }) {
-  const style =
-    STATUS_STYLES[status] ||
-    'bg-[var(--color-sandalwood-deep)] text-[var(--color-maroon)] border-[var(--color-border-sand)]';
+  const style = STATUS_STYLES[status] || {
+    pill: 'bg-[var(--bg-surface)] text-[var(--text-primary)]',
+    dot: 'bg-[var(--text-muted)]',
+  };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border whitespace-nowrap ${style}`}
+      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${style.pill}`}
     >
-      <span className="w-1.5 h-1.5 rounded-full bg-current opacity-80" />
+      <span className={`w-2 h-2 rounded-full ${style.dot}`} />
       {status}
     </span>
   );

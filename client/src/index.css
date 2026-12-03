@@ -1,22 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Ancient Indian / Aaradhya Setu Palette */
-  --color-maroon: #3a1e22;
-  --color-maroon-deep: #2a1008;
-  --color-saffron: #c5532f;
-  --color-saffron-hover: #a63f1a;
-  --color-gold: #e08a2b;
-  --color-gold-light: #f6c8a0;
-  --color-sandalwood: #f6ede2;
-  --color-sandalwood-deep: #efe0ce;
-  --color-ivory: #fffaf2;
-  --color-cream: #fff8f0;
-  --color-border-sand: #e0cdb6;
-  --color-ink: #3a1e22;
-  --color-ink-muted: #6e5650;
-  --color-sage: #4f7a54;
-  --color-sage-soft: #e3f3e6;
+  /* Espresso, Sandalwood Cream & Pastel Reference Palette */
+  --bg-canvas: #faf4eb;
+  --bg-surface: #f3eae0;
+  --bg-surface-hover: #eae0d4;
+  --bg-card-white: #ffffff;
+  --bg-sidebar: #241710;
+  --bg-sidebar-active: #4a2716;
+  --border-subtle: #e5d8c8;
+
+  --text-primary: #2d1b10;
+  --text-muted: #7a6557;
+  --text-on-dark: #faf4eb;
+  --text-sidebar-muted: #cbbba8;
+
+  /* Warm Temple Pastels & Accents */
+  --accent-amber: #e88b28;
+  --accent-gold: #f6d77e;
+  --accent-lotus: #fadce4;
+  --accent-sage: #d9eccb;
+  --accent-sage-ink: #356028;
+  --accent-sky: #dcebf7;
+  --accent-purple: #7c3aed;
 }
 
 @layer base {
@@ -26,85 +32,51 @@
 
   body {
     margin: 0;
-    font-family: 'Mukta', system-ui, -apple-system, sans-serif;
-    color: var(--color-ink);
-    background-color: var(--color-sandalwood);
-    /* Faint handloom / parchment weave texture */
-    background-image:
-      radial-gradient(rgba(224, 138, 43, 0.05) 1px, transparent 0),
-      repeating-linear-gradient(
-        0deg,
-        rgba(58, 30, 34, 0.015) 0px,
-        rgba(58, 30, 34, 0.015) 1px,
-        transparent 1px,
-        transparent 6px
-      );
-    background-size: 28px 28px, 100% 6px;
-    line-height: 1.55;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 }
 
-.font-display {
-  font-family: 'Cinzel', Georgia, serif;
+.font-serif-display {
+  font-family: 'Lora', Georgia, serif;
 }
 
 .font-devanagari {
-  font-family: 'Tiro Devanagari Hindi', 'Mukta', serif;
+  font-family: 'Tiro Devanagari Hindi', serif;
 }
 
-/* Jharokha (temple-arch) top accent card */
-.jharokha-card {
-  background: var(--color-ivory);
-  border: 1px solid var(--color-border-sand);
-  border-top: 3px solid var(--color-gold);
-  border-radius: 20px;
-  box-shadow: 0 8px 28px rgba(58, 30, 34, 0.05);
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+.surface-panel {
+  background: var(--bg-card-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
 }
 
-.jharokha-card:hover {
-  box-shadow: 0 10px 32px rgba(224, 138, 43, 0.14);
-}
-
-/* Ornate gold-edged button glow */
-.btn-saffron {
-  background: var(--color-saffron);
-  color: #ffffff;
+.btn-ink {
+  background: var(--text-primary);
+  color: var(--text-on-dark);
   border-radius: 9999px;
   font-weight: 600;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.btn-saffron:hover:not(:disabled) {
-  background: var(--color-saffron-hover);
-  box-shadow: 0 6px 20px rgba(224, 138, 43, 0.32);
+.btn-ink:hover:not(:disabled) {
+  background: #422718;
+  box-shadow: 0 6px 16px rgba(45, 27, 16, 0.16);
   transform: translateY(-1px);
 }
 
-.btn-saffron:disabled {
-  opacity: 0.55;
+.btn-ink:disabled {
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
-/* Rangoli-style gradient divider */
-.rangoli-divider {
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--color-gold) 30%,
-    var(--color-saffron) 50%,
-    var(--color-gold) 70%,
-    transparent 100%
-  );
-}
-
-/* Tasteful fade-up entrance animation */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -113,24 +85,9 @@
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.35s ease-out both;
+  animation: fadeUp 0.28s ease-out both;
 }
 
-/* Diya flame gentle pulse */
-@keyframes diyaPulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(224, 138, 43, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(224, 138, 43, 0);
-  }
-}
-
-.diya-active-glow {
-  animation: diyaPulse 2.2s infinite;
-}
-
-/* Skeleton shimmer */
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
@@ -143,10 +100,10 @@
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    var(--color-sandalwood-deep) 25%,
-    var(--color-ivory) 50%,
-    var(--color-sandalwood-deep) 75%
+    var(--bg-surface) 25%,
+    #ffffff 50%,
+    var(--bg-surface) 75%
   );
   background-size: 200% 100%;
-  animation: shimmer 1.4s infinite linear;
+  animation: shimmer 1.3s infinite linear;
 }

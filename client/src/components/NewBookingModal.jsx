@@ -8,7 +8,6 @@ import {
 } from '@headlessui/react';
 import { createBooking } from '../api';
 import { useToast } from '../context/ToastContext';
-import { LotusEmblem } from './SacredMotifs';
 
 const INITIAL_FORM = {
   devoteeName: '',
@@ -70,7 +69,7 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-[#2A1008]/55 backdrop-blur-xs" />
+          <div className="fixed inset-0 bg-[#241710]/50 backdrop-blur-xs" />
         </TransitionChild>
 
         <div className="fixed inset-0 overflow-y-auto p-4 flex items-center justify-center">
@@ -83,13 +82,11 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
             leaveFrom="opacity-100 scale-100"
             leaveTo="opacity-0 scale-95"
           >
-            <DialogPanel className="w-full max-w-md jharokha-card overflow-hidden">
-              <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--color-border-sand)] bg-[var(--color-cream)]">
+            <DialogPanel className="w-full max-w-md bg-[var(--bg-canvas)] border border-[var(--border-subtle)] rounded-3xl shadow-xl overflow-hidden">
+              <div className="flex items-center justify-between px-6 py-4 bg-white border-b border-[var(--border-subtle)]">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-full bg-[var(--color-maroon)] text-[var(--color-gold-light)] flex items-center justify-center">
-                    <LotusEmblem className="w-4 h-4" />
-                  </span>
-                  <DialogTitle className="font-display text-lg font-bold text-[var(--color-maroon)]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-amber)]" />
+                  <DialogTitle className="font-serif-display text-lg font-bold text-[var(--text-primary)]">
                     New Puja Booking
                   </DialogTitle>
                 </div>
@@ -97,7 +94,7 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
                   type="button"
                   onClick={onClose}
                   disabled={submitting}
-                  className="w-9 h-9 rounded-full border border-[var(--color-border-sand)] bg-white text-[var(--color-maroon)] hover:bg-[var(--color-sandalwood-deep)] flex items-center justify-center font-bold"
+                  className="w-9 h-9 rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] flex items-center justify-center font-bold"
                   aria-label="Close modal"
                 >
                   ×
@@ -105,16 +102,16 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
               </div>
 
               <form onSubmit={handleSubmit}>
-                <div className="p-5 space-y-4">
+                <div className="p-6 space-y-4">
                   {error && (
-                    <div className="rounded-xl border border-red-300 bg-red-50 px-3.5 py-2.5 text-sm text-red-800">
+                    <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800">
                       {error}
                     </div>
                   )}
 
                   <div>
                     <label
-                      className="block text-xs font-bold uppercase tracking-wider text-[var(--color-ink-muted)] mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1.5"
                       htmlFor="devoteeName"
                     >
                       Devotee Name
@@ -122,7 +119,7 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
                     <input
                       id="devoteeName"
                       name="devoteeName"
-                      className="w-full min-h-[44px] rounded-xl border border-[var(--color-border-sand)] bg-white px-3.5 py-2 text-sm text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-saffron)] focus:ring-2 focus:ring-[var(--color-gold)]/25"
+                      className="w-full min-h-[44px] rounded-2xl border border-[var(--border-subtle)] bg-white px-4 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-amber)] focus:ring-2 focus:ring-[var(--accent-gold)]/35"
                       placeholder="e.g. Aarav Sharma"
                       value={form.devoteeName}
                       onChange={handleChange}
@@ -132,7 +129,7 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
 
                   <div>
                     <label
-                      className="block text-xs font-bold uppercase tracking-wider text-[var(--color-ink-muted)] mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1.5"
                       htmlFor="phone"
                     >
                       Phone
@@ -140,7 +137,7 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
                     <input
                       id="phone"
                       name="phone"
-                      className="w-full min-h-[44px] rounded-xl border border-[var(--color-border-sand)] bg-white px-3.5 py-2 text-sm text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-saffron)] focus:ring-2 focus:ring-[var(--color-gold)]/25"
+                      className="w-full min-h-[44px] rounded-2xl border border-[var(--border-subtle)] bg-white px-4 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-amber)] focus:ring-2 focus:ring-[var(--accent-gold)]/35"
                       placeholder="e.g. +91-9876543210"
                       value={form.phone}
                       onChange={handleChange}
@@ -150,7 +147,7 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
 
                   <div>
                     <label
-                      className="block text-xs font-bold uppercase tracking-wider text-[var(--color-ink-muted)] mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1.5"
                       htmlFor="pujaName"
                     >
                       Puja Name
@@ -158,7 +155,7 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
                     <input
                       id="pujaName"
                       name="pujaName"
-                      className="w-full min-h-[44px] rounded-xl border border-[var(--color-border-sand)] bg-white px-3.5 py-2 text-sm text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-saffron)] focus:ring-2 focus:ring-[var(--color-gold)]/25"
+                      className="w-full min-h-[44px] rounded-2xl border border-[var(--border-subtle)] bg-white px-4 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-amber)] focus:ring-2 focus:ring-[var(--accent-gold)]/35"
                       placeholder="e.g. Rudrabhishek Puja"
                       value={form.pujaName}
                       onChange={handleChange}
@@ -169,7 +166,7 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label
-                        className="block text-xs font-bold uppercase tracking-wider text-[var(--color-ink-muted)] mb-1.5"
+                        className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1.5"
                         htmlFor="pujaDate"
                       >
                         Puja Date
@@ -178,7 +175,7 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
                         id="pujaDate"
                         name="pujaDate"
                         type="date"
-                        className="w-full min-h-[44px] rounded-xl border border-[var(--color-border-sand)] bg-white px-3.5 py-2 text-sm text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-saffron)] focus:ring-2 focus:ring-[var(--color-gold)]/25"
+                        className="w-full min-h-[44px] rounded-2xl border border-[var(--border-subtle)] bg-white px-4 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-amber)] focus:ring-2 focus:ring-[var(--accent-gold)]/35"
                         value={form.pujaDate}
                         onChange={handleChange}
                         required
@@ -187,7 +184,7 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
 
                     <div>
                       <label
-                        className="block text-xs font-bold uppercase tracking-wider text-[var(--color-ink-muted)] mb-1.5"
+                        className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-1.5"
                         htmlFor="amount"
                       >
                         Amount (INR)
@@ -198,7 +195,7 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
                         type="number"
                         min="0"
                         step="1"
-                        className="w-full min-h-[44px] rounded-xl border border-[var(--color-border-sand)] bg-white px-3.5 py-2 text-sm text-[var(--color-ink)] focus:outline-none focus:border-[var(--color-saffron)] focus:ring-2 focus:ring-[var(--color-gold)]/25"
+                        className="w-full min-h-[44px] rounded-2xl border border-[var(--border-subtle)] bg-white px-4 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-amber)] focus:ring-2 focus:ring-[var(--accent-gold)]/35"
                         placeholder="e.g. 2100"
                         value={form.amount}
                         onChange={handleChange}
@@ -208,21 +205,21 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-end gap-3 px-5 py-4 border-t border-[var(--color-border-sand)] bg-[var(--color-sandalwood)]/60">
+                <div className="flex items-center justify-end gap-3 px-6 py-4 bg-white border-t border-[var(--border-subtle)]">
                   <button
                     type="button"
                     onClick={onClose}
                     disabled={submitting}
-                    className="min-h-[44px] px-5 rounded-full border-2 border-[var(--color-maroon)] bg-white text-[var(--color-maroon)] text-sm font-bold hover:bg-[var(--color-maroon)]/5"
+                    className="min-h-[44px] px-5 rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] text-sm font-semibold hover:bg-[var(--bg-surface-hover)]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="min-h-[44px] px-6 btn-saffron text-sm"
+                    className="min-h-[44px] px-6 btn-ink text-sm"
                   >
-                    {submitting ? 'Creating...' : 'Create Booking →'}
+                    {submitting ? 'Creating...' : 'Create Booking'}
                   </button>
                 </div>
               </form>

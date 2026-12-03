@@ -31,20 +31,24 @@ export function ToastProvider({ children }) {
           <div
             key={toast.id}
             role="status"
-            className={`flex items-start justify-between gap-3 px-4 py-3 rounded-2xl border shadow-lg text-sm font-medium animate-fade-up ${
+            className={`flex items-start justify-between gap-3 px-4 py-3 rounded-2xl shadow-lg text-sm font-medium animate-fade-up ${
               toast.type === 'error'
-                ? 'bg-[#7F1D1D] text-white border-[#FCA5A5]/40'
-                : 'bg-[var(--color-maroon)] text-[var(--color-ivory)] border-[var(--color-gold)]'
+                ? 'bg-[#991B1B] text-white'
+                : 'bg-[var(--bg-sidebar)] text-[var(--text-on-dark)] border border-[var(--accent-gold)]/40'
             }`}
           >
             <div className="flex items-start gap-2">
-              <span className="text-[var(--color-gold-light)] mt-0.5">◆</span>
+              <span
+                className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${
+                  toast.type === 'error' ? 'bg-red-300' : 'bg-[var(--accent-gold)]'
+                }`}
+              />
               <span>{toast.message}</span>
             </div>
             <button
               type="button"
               onClick={() => removeToast(toast.id)}
-              className="text-white/80 hover:text-white text-lg leading-none px-1"
+              className="text-white/75 hover:text-white text-lg leading-none px-1"
               aria-label="Dismiss notification"
             >
               ×
