@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import mongoose from 'mongoose';
 import bookingsRouter from './routes/bookings.js';
 import notificationsRouter from './routes/notifications.js';
 import seedRouter from './routes/seed.js';
@@ -22,9 +23,18 @@ app.use(
 );
 app.use(express.json());
 
-app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok' });
-});
+function healthHandler(_req, res) {
+  const isDbConnected = mongoose.connection.readyState === 1;
+  res.status(isDbConnected ? 200 : 503).json({
+    status: isDbConnected ? 'ok' : 'degraded',
+    db: isDbConnected ? 'connected' : 'disconnected',
+    uptime: Math.round(process.uptime()),
+    timestamp: new Date().toISOString(),
+  });
+}
+
+app.get('/health', healthHandler);
+app.get('/api/health', healthHandler);
 
 app.use('/api/bookings', bookingsRouter);
 app.use('/api/notifications', notificationsRouter);
