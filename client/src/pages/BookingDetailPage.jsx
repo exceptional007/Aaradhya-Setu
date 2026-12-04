@@ -11,6 +11,7 @@ import { useToast } from '../context/ToastContext';
 import StatusBadge from '../components/StatusBadge';
 import WorkflowStepper from '../components/WorkflowStepper';
 import WhatsAppBubble from '../components/WhatsAppBubble';
+import NotificationTimeline from '../components/NotificationTimeline';
 
 export default function BookingDetailPage() {
   const { id } = useParams();
@@ -228,38 +229,42 @@ export default function BookingDetailPage() {
           </div>
         </section>
 
-        {/* Right: Notification History */}
+        {/* Right: Vertical Notification Timeline */}
         <section className="lg:col-span-5 surface-panel p-5 sm:p-6">
-          <h2 className="font-serif-display text-lg font-bold text-[var(--text-primary)] mt-0 mb-4">
-            Notification History ({notifications.length})
-          </h2>
+          <div className="flex items-start justify-between gap-3 mb-5">
+            <div className="flex items-center gap-3">
+              <span
+                className="w-10 h-10 rounded-2xl bg-[#FCEFE6] text-[#C5532F] flex items-center justify-center shrink-0"
+                aria-hidden="true"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0"
+                  />
+                </svg>
+              </span>
+              <div>
+                <h2 className="font-serif-display text-lg font-bold text-[var(--text-primary)] m-0 leading-tight">
+                  Notification History
+                </h2>
+                <p className="text-xs text-[var(--text-muted)] mt-0.5 mb-0">
+                  All notifications for this booking
+                </p>
+              </div>
+            </div>
+
+            <span className="px-3 py-1 rounded-full bg-[var(--bg-surface)] text-xs font-semibold text-[var(--text-muted)] whitespace-nowrap">
+              {notifications.length} {notifications.length === 1 ? 'Event' : 'Events'}
+            </span>
+          </div>
 
           {latestNotification && (
             <WhatsAppBubble notification={latestNotification} highlight />
           )}
 
-          {notifications.length === 0 ? (
-            <div className="py-8 text-center text-sm text-[var(--text-muted)]">
-              No notifications sent yet.
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {notifications.map((notif) => (
-                <div
-                  key={notif._id}
-                  className="rounded-2xl bg-[var(--bg-surface)] p-3.5 space-y-2.5"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <StatusBadge status={notif.status} />
-                    <span className="text-[11px] font-medium text-[var(--text-muted)]">
-                      {formatDateTime(notif.createdAt)}
-                    </span>
-                  </div>
-                  <WhatsAppBubble notification={notif} />
-                </div>
-              ))}
-            </div>
-          )}
+          <NotificationTimeline notifications={notifications} />
         </section>
       </div>
     </div>

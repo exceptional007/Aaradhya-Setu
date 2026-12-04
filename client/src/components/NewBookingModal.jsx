@@ -8,10 +8,13 @@ import {
 } from '@headlessui/react';
 import { createBooking } from '../api';
 import { useToast } from '../context/ToastContext';
+import DatePicker from './DatePicker';
+import PhoneInput from './PhoneInput';
 
 const INITIAL_FORM = {
   devoteeName: '',
-  phone: '',
+  countryCode: '+91',
+  phoneDigits: '',
   pujaName: '',
   pujaDate: '',
   amount: '',
@@ -31,12 +34,27 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+
+    if (!/^\d{10}$/.test(form.phoneDigits)) {
+      const msg = 'Please enter a valid 10-digit phone number.';
+      setError(msg);
+      showToast(msg, 'error');
+      return;
+    }
+
+    if (!form.pujaDate) {
+      const msg = 'Please select a Puja date.';
+      setError(msg);
+      showToast(msg, 'error');
+      return;
+    }
+
     setSubmitting(true);
 
     try {
       const payload = {
         devoteeName: form.devoteeName.trim(),
-        phone: form.phone.trim(),
+        phone: `${form.countryCode}-${form.phoneDigits}`,
         pujaName: form.pujaName.trim(),
         pujaDate: form.pujaDate,
         amount: Number(form.amount),
@@ -94,10 +112,19 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
                   type="button"
                   onClick={onClose}
                   disabled={submitting}
-                  className="w-9 h-9 rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] flex items-center justify-center font-bold"
+                  className="w-9 h-9 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] inline-flex items-center justify-center transition-colors shrink-0"
                   aria-label="Close modal"
                 >
-                  ×
+                  <svg
+                    className="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    aria-hidden="true"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
                 </button>
               </div>
 
@@ -134,14 +161,16 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
                     >
                       Phone
                     </label>
-                    <input
+                    <PhoneInput
                       id="phone"
-                      name="phone"
-                      className="w-full min-h-[44px] rounded-2xl border border-[var(--border-subtle)] bg-white px-4 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-amber)] focus:ring-2 focus:ring-[var(--accent-gold)]/35"
-                      placeholder="e.g. +91-9876543210"
-                      value={form.phone}
-                      onChange={handleChange}
-                      required
+                      countryCode={form.countryCode}
+                      onCountryCodeChange={(code) =>
+                        setForm((prev) => ({ ...prev, countryCode: code }))
+                      }
+                      digits={form.phoneDigits}
+                      onDigitsChange={(digits) =>
+                        setForm((prev) => ({ ...prev, phoneDigits: digits }))
+                      }
                     />
                   </div>
 
@@ -171,14 +200,12 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
                       >
                         Puja Date
                       </label>
-                      <input
+                      <DatePicker
                         id="pujaDate"
-                        name="pujaDate"
-                        type="date"
-                        className="w-full min-h-[44px] rounded-2xl border border-[var(--border-subtle)] bg-white px-4 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-amber)] focus:ring-2 focus:ring-[var(--accent-gold)]/35"
                         value={form.pujaDate}
-                        onChange={handleChange}
-                        required
+                        onChange={(iso) =>
+                          setForm((prev) => ({ ...prev, pujaDate: iso }))
+                        }
                       />
                     </div>
 
@@ -210,14 +237,14 @@ export default function NewBookingModal({ isOpen, onClose, onCreated }) {
                     type="button"
                     onClick={onClose}
                     disabled={submitting}
-                    className="min-h-[44px] px-5 rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] text-sm font-semibold hover:bg-[var(--bg-surface-hover)]"
+                    className="h-11 px-5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] text-sm font-semibold hover:bg-[var(--bg-surface-hover)] inline-flex items-center justify-center transition-colors"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="min-h-[44px] px-6 btn-ink text-sm"
+                    className="h-11 px-6 btn-ink text-sm inline-flex items-center justify-center"
                   >
                     {submitting ? 'Creating...' : 'Create Booking'}
                   </button>

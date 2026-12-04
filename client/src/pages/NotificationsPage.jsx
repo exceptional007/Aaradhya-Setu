@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { getNotifications } from '../api';
 import { formatDateTime } from '../constants/workflow';
 import StatusBadge from '../components/StatusBadge';
 import WhatsAppBubble from '../components/WhatsAppBubble';
 
 export default function NotificationsPage() {
+  const [searchParams] = useSearchParams();
   const [notifications, setNotifications] = useState([]);
-  const [bookingIdFilter, setBookingIdFilter] = useState('');
+  const [bookingIdFilter, setBookingIdFilter] = useState(
+    () => searchParams.get('bookingId') || ''
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -97,27 +100,36 @@ export default function NotificationsPage() {
             {notifications.map((notif) => (
               <div
                 key={notif._id}
-                className="rounded-2xl bg-[var(--bg-surface)] p-4 space-y-2.5"
+                className="rounded-2xl bg-white border border-[var(--border-subtle)] p-4 shadow-xs space-y-3"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <Link
                       to={`/bookings/${notif.bookingId}`}
-                      className="px-3 py-1 rounded-full bg-white text-xs font-bold text-[var(--text-primary)] hover:underline"
+                      className="px-3 py-1 rounded-full bg-[#E8F0FE] text-xs font-bold text-[#1D4ED8] hover:underline"
                     >
                       {notif.bookingId}
                     </Link>
+                    <span className="text-[var(--border-subtle)]">|</span>
                     <span className="font-bold text-sm text-[var(--text-primary)]">
                       {notif.devoteeName}
                     </span>
-                    <span className="text-xs text-[var(--text-muted)]">
-                      {notif.phone}
+                    <span className="text-xs font-medium text-[var(--text-muted)]">
+                      · {notif.phone}
                     </span>
-                    <StatusBadge status={notif.status} />
                   </div>
-                  <span className="text-xs font-medium text-[var(--text-muted)]">
-                    {formatDateTime(notif.createdAt)}
-                  </span>
+
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <StatusBadge status={notif.status} />
+                    <span className="hidden sm:inline text-[var(--border-subtle)]">|</span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
+                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="17" rx="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" />
+                      </svg>
+                      {formatDateTime(notif.createdAt)}
+                    </span>
+                  </div>
                 </div>
                 <WhatsAppBubble notification={notif} />
               </div>
