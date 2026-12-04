@@ -4,6 +4,25 @@ Admin portal for managing puja bookings through a strict 4-stage workflow. Every
 
 ---
 
+## Screenshots
+
+### Bookings Dashboard
+Summary cards, multi-filter toolbar (`FilterSelect`), 7-column table with WhatsApp/View/More actions, and responsive mobile cards:
+
+![Puja Bookings Dashboard](docs/screenshots/bookings-dashboard.png)
+
+### Booking Detail & Vertical Notification Timeline
+4-stage workflow stepper, booking details, and vertical notification timeline with status-tinted cards and video action links:
+
+![Booking Detail and Notification Timeline](docs/screenshots/booking-detail-timeline.png)
+
+### Notification History
+Global WhatsApp (mock) message log with Booking ID filter, devotee phone number, and clickable video links:
+
+![Notification History](docs/screenshots/notifications-history.png)
+
+---
+
 ## Stack
 
 - **Backend**: Node.js (v18+), Express, Mongoose (MongoDB)

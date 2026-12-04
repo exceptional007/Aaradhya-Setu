@@ -17,8 +17,8 @@
 ### Frontend (`/client`)
 - **`src/api.js`**: Thin `fetch` wrapper around `VITE_API_URL` that throws readable errors from `{ error }` JSON responses.
 - **`src/components/Layout.jsx`**: Deep espresso (`#241710`) left sidebar on desktop with Headless UI `Disclosure` hamburger drawer on mobile, warm sandalwood cream (`#FAF4EB`) canvas, and `ToastProvider` (`src/context/ToastContext.jsx`).
-- **`src/pages/BookingsPage.jsx`**: Pill-shaped search bar, status filter, sort controls, desktop table / mobile stacked cards, shimmer loading skeletons, pill status chips with dot indicators, and `NewBookingModal` (Headless UI `Dialog`).
-- **`src/pages/BookingDetailPage.jsx`**: Soft lotus-pink header card, booking info tiles, `WorkflowStepper` (4-stage timeline), conditional `videoUrl` input at `Puja Completed`, `useRef` + `disabled` double-click guard on **Move to next stage**, and `WhatsAppBubble` notification history with green mock preview.
+- **`src/pages/BookingsPage.jsx`**: Header with lotus motif, 4 dynamic summary cards (`Total Bookings`, `Video Available`, `Puja Started`, `Puja Completed`), search + custom `FilterSelect` toolbar (Puja type, Status, Date Range, Sort, Clear filters), 7-column desktop table with WhatsApp/View/More (`Menu`) actions, mobile stacked cards, and `NewBookingModal` (Headless UI `Dialog` with custom `DatePicker` calendar and `PhoneInput` country-code + 10-digit validation).
+- **`src/pages/BookingDetailPage.jsx`**: Soft lotus-pink header card, booking info tiles, `WorkflowStepper` (4-stage timeline), conditional `videoUrl` input at `Puja Completed`, `useRef` + `disabled` double-click guard on **Move to next stage**, and `NotificationTimeline` (vertical activity feed with status-tinted cards, WhatsApp footer, and video action link).
 - **`src/pages/NotificationsPage.jsx`**: Global notification log with `bookingId` filter.
 
 ---
